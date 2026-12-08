@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Blur Suite — Image, Video & Text Blur",
+  "short_name": "Blur Suite",
+  "version": "1.0.0",
+  "description": "Blur images, videos and text on any website. Per-site safe list, keyword blur and right-click manual blur.",
+  "icons": {
+    "16": "icons/off-16.png",
+    "32": "icons/off-32.png",
+    "48": "icons/off-48.png",
+    "128": "icons/off-128.png"
+  },
+  "action": {
+    "default_title": "Blur Suite",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/off-16.png",
+      "32": "icons/off-32.png",
+      "48": "icons/off-48.png",
+      "128": "icons/off-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "permissions": ["storage", "activeTab", "contextMenus"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start",
+      "js": [
+        "src/shared/defaults.js",
+        "src/content/core.js",
+        "src/content/media.js",
+        "src/content/text.js",
+        "src/content/manual.js",
+        "src/content/main.js"
+      ]
+    }
+  ],
+  "commands": {
+    "reverse_status": {
+      "description": "Turn Blur Suite on / off",
+      "suggested_key": { "default": "Alt+L" }
+    },
+    "toggle_selected": {
+      "description": "Blur / unblur what is under the mouse",
+      "suggested_key": { "default": "Alt+K" }
+    },
+    "toggle_media": { "description": "Toggle image & video blur" },
+    "toggle_text": { "description": "Toggle text blur" }
+  }
+}

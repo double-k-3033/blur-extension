@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Blur Suite</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script src="../shared/defaults.js"></script>
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <img class="logo" src="../../icons/on-48.png" alt="" />
+      <div class="brand">
+        <h1>Blur Suite</h1>
+        <p class="status" id="status">Off</p>
+      </div>
+      <label class="switch big" title="Turn Blur Suite on / off (Alt+L)">
+        <input type="checkbox" data-key="enabled" />
+        <span></span>
+      </label>
+    </header>
+
+    <section class="site" id="site">
+      <div class="site-host">
+        <span class="dot" id="site-dot"></span>
+        <span id="site-host">—</span>
+      </div>
+      <div class="site-actions">
+        <button class="chip" id="btn-safe" title="Nothing is blurred on sites in your safe list">Safe-list site</button>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="media" role="tab"><i class="ind" data-ind="media"></i>Image &amp; Video</button>
+      <button class="tab" data-tab="text" role="tab"><i class="ind" data-ind="text"></i>Text</button>
+      <button class="tab" data-tab="more" role="tab">More</button>
+    </nav>
+
+    <p class="off-note" id="off-note">Blur Suite is off. Turn it on (top right or <kbd>Alt</kbd>+<kbd>L</kbd>) to apply these settings.</p>
+
+    <!-- ============ 1. Image & video ============ -->
+    <section class="panel active" data-panel="media">
+      <div class="mod-head">
+        <div>
+          <h2>Image &amp; video blur</h2>
+          <p>Blurs pictures, background images, videos and embeds.</p>
+        </div>
+        <label class="switch"><input type="checkbox" data-key="media.enabled" /><span></span></label>
+      </div>
+
+      <div class="field">
+        <div class="field-row"><label for="media-level">Blur amount</label><output data-out="media.level"></output></div>
+        <input id="media-level" type="range" min="1" max="100" data-key="media.level" />
+      </div>
+
+      <div class="group">
+        <label class="check"><input type="checkbox" data-key="media.images" /> Images &amp; background images</label>
+        <label class="check"><input type="checkbox" data-key="media.videos" /> Videos</label>
+        <label class="check"><input type="checkbox" data-key="media.iframes" /> Embedded content (iframes)</label>
+        <label class="check"><input type="checkbox" data-key="media.graphics" /> Graphics (SVG &amp; canvas)</label>
+        <label class="check"><input type="checkbox" data-key="media.hoverReveal" /> Unblur on mouse hover</label>
+      </div>
+      <div class="group">
+        <label class="check"><input type="checkbox" data-key="media.shadowDOM" /> Shadow DOM blur</label>
+        <p class="hint warn">Reaches inside web components. It can slow down complex sites.</p>
+      </div>
+    </section>
+
+    <!-- ============ 2. Text ============ -->
+    <section class="panel" data-panel="text">
+      <div class="mod-head">
+        <div>
+          <h2>Text blur</h2>
+          <p>Blurs all text on the page, or only the words you choose.</p>
+        </div>
+        <label class="switch"><input type="checkbox" data-key="text.enabled" /><span></span></label>
+      </div>
+
+      <div class="field">
+        <div class="field-row"><label for="text-level">Blur amount</label><output data-out="text.level"></output></div>
+        <input id="text-level" type="range" min="1" max="30" data-key="text.level" />
+      </div>
+
+      <div class="segmented" role="radiogroup">
+        <label><input type="radio" name="text-mode" value="all" data-key="text.mode" /><span>All text</span></label>
+        <label><input type="radio" name="text-mode" value="keywords" data-key="text.mode" /><span>Keywords only</span></label>
+      </div>
+
+      <div class="group" data-show-when="text.mode=all">
+        <label class="check"><input type="checkbox" data-key="text.formFields" /> Form fields (unblur while typing)</label>
+      </div>
+
+      <div data-show-when="text.mode=keywords">
+        <div class="field">
+          <label for="text-keywords">Keywords</label>
+          <textarea id="text-keywords" rows="5" spellcheck="false" data-key="text.keywords" data-list
+            placeholder="one keyword or phrase per line&#10;/\d{3}-\d{3}-\d{4}/  ← regex"></textarea>
+          <p class="hint">One per line. Wrap a line in slashes to use it as a regular expression, like <code>/\d{4}/</code>.</p>
+        </div>
+        <div class="group">
+          <label class="check"><input type="checkbox" data-key="text.caseSensitive" /> Match case</label>
+          <label class="check"><input type="checkbox" data-key="text.wholeWord" /> Whole words only</label>
+        </div>
+      </div>
+
+      <div class="group">
+        <label class="check"><input type="checkbox" data-key="text.hoverReveal" /> Unblur on mouse hover</label>
+      </div>
+    </section>
+
+    <!-- ============ More ============ -->
+    <section class="panel" data-panel="more">
+      <h2 class="sub">Manual blur</h2>
+      <p class="hint">Right-click any element and choose <b>Blur / unblur this element</b>, or select text and choose <b>Blur selected text</b>. These work even while Blur Suite is off.</p>
+      <div class="field">
+        <div class="field-row"><label for="manual-level">Manual blur amount</label><output data-out="manualLevel"></output></div>
+        <input id="manual-level" type="range" min="2" max="40" data-key="manualLevel" />
+      </div>
+
+      <h2 class="sub">Safe list</h2>
+      <div class="field">
+        <textarea rows="3" spellcheck="false" data-key="allowList" data-list placeholder="sites that are never blurred, one per line"></textarea>
+      </div>
+
+      <h2 class="sub">Keyboard shortcuts</h2>
+      <div class="shortcuts">
+        <div><kbd>Alt</kbd>+<kbd>L</kbd><span>Turn Blur Suite on / off</span></div>
+        <div><kbd>Alt</kbd>+<kbd>K</kbd><span>Blur / unblur what's under the mouse</span></div>
+      </div>
+      <p class="hint">You can also set shortcuts to toggle each blur type separately. <a href="#" id="open-shortcuts">Change shortcuts</a></p>
+
+      <button class="ghost" id="btn-reset">Reset all settings</button>
+    </section>
+  </body>
+</html>
